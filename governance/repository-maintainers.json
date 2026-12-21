@@ -12,6 +12,9 @@
     "awesome-deepseek-harness-desktop": [
       "Zacklinkk"
     ],
+    "awesome-dsh-fde": [
+      "hikariming"
+    ],
     "awesome-dsh-plugin": [
       "fkysly"
     ],
@@ -27,11 +30,17 @@
     "dsh_workflow": [
       "icetomoyo"
     ],
+    "dsh-accessibility": [
+      "mattheliu"
+    ],
     "dsh-advisor": [
       "btspoony"
     ],
     "dsh-annotation": [
       "taekchef"
+    ],
+    "dsh-app-center": [
+      "Menghuan1918"
     ],
     "dsh-at-file": [
       "FSMargoo"
@@ -42,14 +51,44 @@
     "dsh-bash-encoding": [
       "lhh010"
     ],
+    "dsh-better-ask-user": [
+      "Menghuan1918"
+    ],
+    "dsh-better-compact": [
+      "Menghuan1918"
+    ],
+    "dsh-better-dsh": [
+      "Menghuan1918"
+    ],
+    "dsh-better-goal": [
+      "Menghuan1918"
+    ],
+    "dsh-better-ptc": [
+      "Menghuan1918"
+    ],
     "DSH-better-sidebar": [
       "Menghuan1918"
+    ],
+    "dsh-better-subagent": [
+      "Menghuan1918"
+    ],
+    "dsh-better-workbench": [
+      "bill9109"
     ],
     "dsh-book2skill": [
       "Zacklinkk"
     ],
+    "dsh-bot": [
+      "zzzpyyy"
+    ],
+    "dsh-browser": [
+      "Lum1104"
+    ],
     "dsh-browser4": [
       "insidegalaxyeye"
+    ],
+    "dsh-bsb-egobrowser": [
+      "Fisfzy"
     ],
     "dsh-coding": [
       "morlay"
@@ -84,6 +123,9 @@
     "dsh-drag-and-drop": [
       "bill9109"
     ],
+    "dsh-ego-browser": [
+      "Fisfzy"
+    ],
     "DSH-Encrypt": [
       "yauntyour"
     ],
@@ -92,6 +134,15 @@
     ],
     "dsh-essential": [
       "ExDragine"
+    ],
+    "dsh-feishu-notify": [
+      "Menghuan1918"
+    ],
+    "dsh-file-trace": [
+      "lhh010"
+    ],
+    "dsh-fluent-theme": [
+      "shellRaining"
     ],
     "dsh-fun-ticker": [
       "Zacklinkk"
@@ -114,6 +165,9 @@
     "dsh-gomoku": [
       "yejiming"
     ],
+    "dsh-gonic": [
+      "cyzlmh"
+    ],
     "dsh-hub": [
       "mattheliu"
     ],
@@ -122,6 +176,9 @@
     ],
     "dsh-hub-workshop": [
       "mattheliu"
+    ],
+    "dsh-inline-code-copy": [
+      "shellRaining"
     ],
     "dsh-input-history": [
       "lhh010"
@@ -134,6 +191,9 @@
     ],
     "dsh-lark": [
       "Roy-oss1"
+    ],
+    "dsh-lazy-session-list": [
+      "Menghuan1918"
     ],
     "dsh-llm-fallbacks": [
       "btspoony"
@@ -150,6 +210,12 @@
     "dsh-meme": [
       "ShiroEirin"
     ],
+    "dsh-memos": [
+      "cyzlmh"
+    ],
+    "dsh-mermaid": [
+      "shellRaining"
+    ],
     "dsh-minigames": [
       "lhh010"
     ],
@@ -157,6 +223,9 @@
       "Grivn"
     ],
     "dsh-mygo": [
+      "r05En1cU"
+    ],
+    "dsh-neoforge": [
       "r05En1cU"
     ],
     "dsh-notification": [
@@ -177,6 +246,9 @@
     "dsh-pet-corner": [
       "Zacklinkk"
     ],
+    "dsh-pi-models": [
+      "cyzlmh"
+    ],
     "dsh-plugin-check": [
       "whiteicey"
     ],
@@ -185,6 +257,12 @@
     ],
     "dsh-plugin-skills": [
       "yejiming"
+    ],
+    "dsh-pr-inbox": [
+      "vlln"
+    ],
+    "dsh-preset-inspector": [
+      "vlln"
     ],
     "dsh-revive": [
       "Zacklinkk"
@@ -201,6 +279,9 @@
     "dsh-security-audit": [
       "whiteicey"
     ],
+    "dsh-serenity-plugin": [
+      "tellmewhattodo"
+    ],
     "dsh-session-health": [
       "whiteicey"
     ],
@@ -210,11 +291,17 @@
     "dsh-sidechain": [
       "Buyi-wsgzg"
     ],
+    "dsh-skill-state": [
+      "LaplaceYoung"
+    ],
     "dsh-skill-stats": [
       "chen-zz20"
     ],
     "dsh-ssh-connection": [
       "MarioZZJ"
+    ],
+    "dsh-study": [
+      "LaplaceYoung"
     ],
     "dsh-tianshu-tui": [
       "huiliyi37"
@@ -249,11 +336,20 @@
     "dsh-tool-stat": [
       "whiteicey"
     ],
+    "dsh-tool-tariff": [
+      "whiteicey"
+    ],
     "dsh-tool-time": [
       "whiteicey"
     ],
     "dsh-toolkit": [
       "whiteicey"
+    ],
+    "dsh-trace-waterfall": [
+      "GreatV"
+    ],
+    "dsh-turtle-ui": [
+      "yang478"
     ],
     "dsh-ui-progress": [
       "lhh010"
@@ -266,6 +362,12 @@
     ],
     "dsh-voice-funasr": [
       "Zacklinkk"
+    ],
+    "dsh-vscode": [
+      "Lixxx1"
+    ],
+    "dsh-web-skin": [
+      "cyzlmh"
     ],
     "dsh-web-ui-notify": [
       "bill9109"
@@ -280,9 +382,6 @@
       "SenmuuuuW"
     ],
     "ex-setting": [
-      "inschrift-spruch-raum"
-    ],
-    "fabric": [
       "inschrift-spruch-raum"
     ],
     "marisa-distro": [
@@ -320,6 +419,9 @@
     ],
     "session-teleport": [
       "mattheliu"
+    ],
+    "stent": [
+      "inschrift-spruch-raum"
     ],
     "toybox": [
       "mattheliu"
