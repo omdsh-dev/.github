@@ -4,7 +4,7 @@
 
 Every active repository in `omdsh-dev` must have at least one explicitly registered primary maintainer. A registered maintainer receives Admin permission only on the corresponding repository. This policy does not grant organization Owner status or access to unrelated repositories.
 
-The registry in `repository-maintainers.json` is the source of truth. Contribution ranking may be used to suggest a candidate for an unregistered repository, but it must never grant access automatically.
+The reviewed registry in `repository-maintainers.json` and the separate private registrations below define the assignments. Contribution ranking may be used to suggest a candidate for an unregistered repository, but it must never grant access automatically.
 
 ## Changes
 
@@ -18,7 +18,13 @@ The registry in `repository-maintainers.json` is the source of truth. Contributi
 
 When the previous owner transfers a repository into `omdsh-dev`, the onboarding workflow registers that owner as the primary maintainer of the repository and grants repository-level Admin. Ownership is proven by the repository node ID: the grant only goes to the account that owned that exact repository before the transfer. Contribution ranking is not used, and the member's organization role stays `member`.
 
-Repositories that are not part of the watched public set (for example, private repositories) are not detected automatically and can be granted explicitly with the onboarding workflow's `repo` and `user` inputs.
+Use the private registry for private repositories. The onboarding workflow takes visible inputs and writes public registrations.
+
+## Private registrations
+
+The access workflow reads the Actions secret `OMDSH_PRIVATE_MAINTAINERS`. Store a JSON object mapping each private repository’s GitHub `node_id` to a nonempty array of reviewed GitHub logins. Use one entry per repository. Keep the complete map in restricted storage and update the whole secret when assignments change. Supply the same environment variable for a local audit that includes private registrations.
+
+The workflow resolves each ID against the organization's private repositories before changing access. A missing ID, changed visibility, invalid configuration or duplicate assignment across the two registries stops the run. Private assignment details are omitted from audit results. An archived repository remains registered and is skipped. When moving an existing entry from the public registry, coordinate both changes before enforcement.
 
 ## Automation
 
@@ -26,7 +32,7 @@ The `Repository maintainer access` workflow runs daily and can also be started m
 
 - `audit` reports missing registrations and permission drift without changing access.
 - `enforce` grants the registered repository-level Admin permission and verifies the result.
-- Unregistered repositories are reported with their top non-bot contributor as a candidate; no permission is granted.
+- Unregistered public repositories are reported with their top non-bot contributor as a candidate. No permission is granted.
 
 The `Repository onboarding` workflow is dispatched by the organization transfer webhook when a repository is transferred into `omdsh-dev`:
 

@@ -26,8 +26,8 @@ async function api(path, options = {}) {
     headers: { ...headers, ...options.headers }
   });
   if (!response.ok) {
-    const body = await response.text();
-    throw new Error(`${options.method ?? "GET"} ${path}: ${response.status} ${body}`);
+    // Paths and API error bodies can include private repository names.
+    throw new Error(`GitHub ${options.method ?? "GET"} failed (HTTP ${response.status})`);
   }
   return response.status === 204 ? null : response.json();
 }
@@ -47,7 +47,45 @@ async function candidate(repo) {
   return contributors.find(item => item.type === "User" && !item.login.endsWith("[bot]"))?.login ?? "unresolved";
 }
 
+// Resolve secret entries by immutable repository ID before any permission writes.
+function privateRegistrations(raw, repositories, publicRegistry) {
+  if (raw === undefined) return new Map();
+  let entries;
+  try {
+    entries = JSON.parse(raw);
+  } catch {
+    throw new Error("Invalid private maintainer configuration");
+  }
+  if (!entries || typeof entries !== "object" || Array.isArray(entries)) {
+    throw new Error("Expected a private maintainer map");
+  }
+
+  const byId = new Map(repositories.map(repo => [repo.node_id, repo]));
+  const result = new Map();
+  for (const [id, users] of Object.entries(entries)) {
+    const repo = byId.get(id);
+    if (repo?.visibility !== "private" || Object.hasOwn(publicRegistry, repo.name)) {
+      throw new Error("A private registration is unavailable, no longer private, or already registered");
+    }
+    if (!Array.isArray(users) || !users.length ||
+        !users.every(user => typeof user === "string" && /^[A-Za-z0-9-]{1,39}$/.test(user)) ||
+        new Set(users.map(user => user.toLowerCase())).size !== users.length) {
+      throw new Error("Invalid private maintainer list");
+    }
+    result.set(repo.name, users);
+  }
+  return result;
+}
+
 const repos = await paged(`/orgs/${org}/repos?type=all`);
+const privateRegistry = privateRegistrations(
+  process.env.OMDSH_PRIVATE_MAINTAINERS, repos, registry.repositories
+);
+const publicNames = new Set(repos.filter(repo => repo.visibility === "public").map(repo => repo.name));
+function report(entry) {
+  return publicNames.has(entry.repo) ? entry : { repo: "[private]" };
+}
+
 const active = repos.filter(repo => !repo.archived);
 const missing = [];
 const drift = [];
@@ -55,9 +93,11 @@ const changed = [];
 const pending = [];
 
 for (const repo of active) {
-  const maintainers = registry.repositories[repo.name];
+  const maintainers = privateRegistry.get(repo.name) ?? registry.repositories[repo.name];
   if (!maintainers?.length) {
-    missing.push({ repo: repo.name, candidate: await candidate(repo.name) });
+    missing.push(publicNames.has(repo.name)
+      ? { repo: repo.name, candidate: await candidate(repo.name) }
+      : { repo: "[private]" });
     continue;
   }
 
@@ -94,11 +134,12 @@ const summary = {
   organization: org,
   mode,
   activeRepositories: active.length,
-  registeredRepositories: Object.keys(registry.repositories).length,
+  registeredRepositories: Object.keys(registry.repositories).length + privateRegistry.size,
+  privateRegistryEntries: privateRegistry.size,
   missing,
-  drift,
-  changed,
-  pending,
+  drift: drift.map(report),
+  changed: changed.map(report),
+  pending: pending.map(report),
   stale
 };
 
