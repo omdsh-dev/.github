@@ -27,9 +27,6 @@
     "community": [
       "mattheliu"
     ],
-    "deepseek-harness-desktop": [
-      "morlay"
-    ],
     "demo-repository": [
       "r05En1cU"
     ],
@@ -50,9 +47,6 @@
     ],
     "dsh-app-center": [
       "Menghuan1918"
-    ],
-    "dsh-at-file": [
-      "FSMargoo"
     ],
     "dsh-auto-chess": [
       "yejiming"
@@ -108,9 +102,6 @@
     "dsh-conversation-share": [
       "bill9109"
     ],
-    "dsh-cron": [
-      "rcyw"
-    ],
     "dsh-custom-tool": [
       "FSMargoo"
     ],
@@ -164,6 +155,9 @@
     ],
     "dsh-fusion": [
       "ExDragine"
+    ],
+    "dsh-gal": [
+      "williamjinq"
     ],
     "dsh-genui": [
       "taekchef"
@@ -384,6 +378,9 @@
     "dsh-vscode": [
       "Lixxx1"
     ],
+    "dsh-web-desktopify": [
+      "morlay"
+    ],
     "dsh-web-skin": [
       "cyzlmh"
     ],
@@ -401,9 +398,6 @@
     ],
     "ex-setting": [
       "inschrift-spruch-raum"
-    ],
-    "marisa-distro": [
-      "LoserFox"
     ],
     "mini-ptc": [
       "inschrift-spruch-raum"
