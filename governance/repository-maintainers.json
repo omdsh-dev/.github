@@ -9,6 +9,9 @@
     "7d7d": [
       "mattheliu"
     ],
+    "auto-team": [
+      "inschrift-spruch-raum"
+    ],
     "awesome-deepseek-harness-desktop": [
       "Zacklinkk"
     ],
@@ -17,6 +20,9 @@
     ],
     "awesome-dsh-plugin": [
       "fkysly"
+    ],
+    "comem": [
+      "inschrift-spruch-raum"
     ],
     "community": [
       "mattheliu"
@@ -32,6 +38,9 @@
     ],
     "dsh-accessibility": [
       "mattheliu"
+    ],
+    "dsh-accessibility-core": [
+      "tianyicui"
     ],
     "dsh-advisor": [
       "btspoony"
@@ -267,6 +276,10 @@
     "dsh-revive": [
       "Zacklinkk"
     ],
+    "dsh-rust-optimize": [
+      "NolanHo",
+      "Menghuan1918"
+    ],
     "dsh-sandbox-micro": [
       "whiteicey"
     ],
@@ -302,6 +315,11 @@
     ],
     "dsh-study": [
       "LaplaceYoung"
+    ],
+    "dsh-supermesh": [
+      "hairyf",
+      "HuanLinOTO",
+      "Menghuan1918"
     ],
     "dsh-tianshu-tui": [
       "huiliyi37"
@@ -387,6 +405,9 @@
     "marisa-distro": [
       "LoserFox"
     ],
+    "mini-ptc": [
+      "inschrift-spruch-raum"
+    ],
     "omdsh": [
       "mattheliu"
     ],
@@ -417,14 +438,23 @@
     "sandbox-nono": [
       "inschrift-spruch-raum"
     ],
+    "session-event-gate": [
+      "inschrift-spruch-raum"
+    ],
     "session-teleport": [
       "mattheliu"
     ],
     "stent": [
       "inschrift-spruch-raum"
     ],
+    "taskmgr": [
+      "inschrift-spruch-raum"
+    ],
     "toybox": [
       "mattheliu"
+    ],
+    "uni-sub": [
+      "inschrift-spruch-raum"
     ],
     "web-components": [
       "inschrift-spruch-raum"

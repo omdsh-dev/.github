@@ -33,5 +33,6 @@ jobs:
       - name: Audit or enforce maintainer access
         env:
           GH_TOKEN: ${{ secrets.OMDSH_ADMIN_TOKEN }}
+          OMDSH_PRIVATE_MAINTAINERS: ${{ secrets.OMDSH_PRIVATE_MAINTAINERS }}
           MODE: ${{ github.event_name == 'schedule' && 'enforce' || inputs.mode }}
         run: node scripts/repository-maintainer-access.mjs governance/repository-maintainers.json "$MODE"
